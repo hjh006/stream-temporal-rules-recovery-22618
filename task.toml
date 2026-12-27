@@ -1,0 +1,39 @@
+version = "1.0"
+
+[metadata]
+id = "stream-temporal-rules-recovery-22618"
+order_id = "22618"
+title = "Event-Time Streaming Engine: Versioned Rule-Table Temporal Join, Watermark Alignment & Chandy-Lamport Recovery"
+title_zh = "按事件时间切换版本规则表与检查点精确一次恢复功能实现"
+difficulty = "expert"
+category = "streaming-engine"
+task_type = "feature-implementation"
+author = "Original Synthetic Benchmark Authors"
+language = "python"
+python_requires = ">=3.9"
+dependencies = "stdlib-only"
+license = "MIT"
+tags = [
+  "streaming-engine",
+  "event-time",
+  "temporal-join",
+  "watermark-alignment",
+  "allowed-lateness",
+  "chandy-lamport",
+  "exactly-once-recovery",
+  "rule-gc",
+]
+
+[verifier]
+entrypoint = "verify.py"
+harbor_test_script = "tests/test.sh"
+harbor_solve_script = "solution/solve.sh"
+timeout_sec = 120
+
+[environment]
+dockerfile = "environment/Dockerfile"
+workdir = "/workspace"
+build_timeout_sec = 180
+cpus = 2
+memory_mb = 2048
+storage_mb = 2048

@@ -1,0 +1,14 @@
+=== CANDIDATE (/private/var/folders/lg/kkgs281s5clcv5svq0s11qz00000gn/T/tmp2azzz_zw/trial_cand) ===
+  base_tests=PASS | cand_tests=PASS | cli_smoke=PASS | determinism=PASS | immutability=PASS
+  groups: core: 11/16 (24.75/36.00) | edge: 17/20 (11.90/14.00) | legacy: 6/6 (10.00/10.00)
+  hidden_cases: 34/42 | automated_score: 46.65/60.00
+  failed_cases (8):
+    - [core] core_07_idle_channel_unblocks_global_watermark: stats.processed_events != emitted_outputs + dropped_events + late_events
+    - [core] core_08_late_event_side_output_zero_lateness: stats.processed_events != emitted_outputs + dropped_events + late_events
+    - [core] core_09_allowed_lateness_window_and_cutoff: stats.processed_events != emitted_outputs + dropped_events + late_events
+    - [core] core_12_crash_recover_replay_exactly_once_with_duplicates: stats.processed_events != emitted_outputs + dropped_events + late_events
+    - [core] core_16_end_to_end_multi_partition_rules_barriers_crash_gc: stats.processed_events != emitted_outputs + dropped_events + late_events
+    - [edge] edge_05_non_monotonic_regressive_watermark_ignored: stats.processed_events != emitted_outputs + dropped_events + late_events
+    - [edge] edge_06_all_channels_idle_preserves_watermark_then_wakeup: stats.processed_events != emitted_outputs + dropped_events + late_events
+    - [edge] edge_09_duplicate_event_while_still_buffered_and_duplicate_late_event: stats.processed_events != emitted_outputs + dropped_events + late_events
+  blockers (2): B2: Core cases incomplete (11/16); B3: Edge cases incomplete (17/20)

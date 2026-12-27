@@ -1,0 +1,21 @@
+test_barrier_alignment_fifo_and_cascading_barriers (test.TestChandyLamportAndRecovery) ... ok
+test_crash_before_first_checkpoint_and_unrecovered_eof (test.TestChandyLamportAndRecovery) ... ok
+test_crash_replay_byte_identical_with_gc_pruned_and_late_rules (test.TestChandyLamportAndRecovery) ... ok
+test_double_crash_reuses_same_snapshot_cleanly (test.TestChandyLamportAndRecovery) ... ok
+test_idle_then_event_full_prefix_replay_exact (test.TestChandyLamportAndRecovery) ... ok
+test_superseded_barrier_and_explicit_abort (test.TestChandyLamportAndRecovery) ... ok
+test_gc_retains_tombstone_anchor_and_runs_on_rule_update (test.TestRuleGCAndInvariants) ... ok
+test_randomized_full_prefix_replay_no_idle (test.TestRuleGCAndInvariants) ... ok
+test_randomized_gc_equivalence_and_crash_replay_determinism (test.TestRuleGCAndInvariants) ... ok
+test_event_buffering_and_out_of_order_rules (test.TestTemporalJoinAndBuffering) ... ok
+test_exact_decimal_round_half_up_and_large_ints (test.TestTemporalJoinAndBuffering) ... ok
+test_initial_rules_dedup_and_negative_timestamps (test.TestTemporalJoinAndBuffering) ... ok
+test_tombstone_and_reactivation (test.TestTemporalJoinAndBuffering) ... ok
+test_structured_error_codes (test.TestValidationErrors) ... ok
+test_allowed_lateness_late_events_and_late_rules (test.TestWatermarksIdleAndLateness) ... ok
+test_idle_channels_and_reactivation (test.TestWatermarksIdleAndLateness) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.027s
+
+OK

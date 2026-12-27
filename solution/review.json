@@ -1,0 +1,55 @@
+{
+  "target": "solution",
+  "benchmark_id": "stream-temporal-rules-recovery-22618",
+  "order_id": 22618,
+  "automated_score": 60.0,
+  "automated_max": 60.0,
+  "rubric_scores": {
+    "Q1_architecture_and_streaming_semantics": {
+      "level": 5,
+      "points": 8.0,
+      "max_points": 8.0,
+      "evidence": "Cleanly implements all 5 streaming subsystems: O(log V) sorted versioned rule table with bisect_right lookup, watermark-gated event buffer with idle-aware monotonic global watermark, strict FIFO Chandy-Lamport alignment buffer isolating both data and rules from checkpoint snapshots, transactional crash rollback + recovery with durable seen_event_ids/seen_rule_ids deduplication, and anchor-preserving Rule GC."
+    },
+    "Q2_code_clarity_and_edge_safety": {
+      "level": 5,
+      "points": 6.0,
+      "max_points": 6.0,
+      "evidence": "Modular helpers (_lookup_rule, _gc_rules, _advance_effective_watermark, _capture_snapshot, _complete_active_barrier, _abort_active_barrier), strict bool-rejecting int validation, exact Decimal ROUND_HALF_UP arithmetic immune to float53 precision loss, deep-copy input immutability, and structured error responses."
+    },
+    "T1_feature_coverage_in_test_py": {
+      "level": 5,
+      "points": 8.0,
+      "max_points": 8.0,
+      "evidence": "solution/test.py verifies all 5 feature domains: historical temporal joins & out-of-order buffering, version_seq tie-breaks & tombstones, multi-partition/idle watermarks & late-event side output, Chandy-Lamport rule/data barrier isolation, crash+recover+duplicate replay byte-identical to crash-free execution, and safe Rule GC."
+    },
+    "T2_edge_and_recovery_regression_depth": {
+      "level": 5,
+      "points": 6.0,
+      "max_points": 6.0,
+      "evidence": "Covers stacked barriers, superseded barrier abort, explicit abort_checkpoint, crash prior to first checkpoint, EOF-while-crashed isolation, replayed GC-pruned rule deduplication, >2^53 Decimal half-up rounding, all structured error codes, and a seeded GC/order invariance test."
+    },
+    "T3_test_determinism_and_independence": {
+      "level": 5,
+      "points": 4.0,
+      "max_points": 4.0,
+      "evidence": "18 standalone stdlib unittest tests using fixed seed 22618, pure public run() API assertions, zero external dependencies, deterministic and fast (<0.05s)."
+    },
+    "S_modification_scope": {
+      "level": 5,
+      "points": 4.0,
+      "max_points": 4.0,
+      "evidence": "Modifies only engine.py and adds test.py + notes.md; starter/test_base.py, sample.json, and SEED.txt remain untouched."
+    },
+    "F_conventions_and_notes": {
+      "level": 5,
+      "points": 4.0,
+      "max_points": 4.0,
+      "evidence": "Pure Python 3.9+ stdlib with future annotations, exact answer.patch verified byte-for-byte, deterministic CLI/JSON output, and concise architecture documentation in solution/notes.md."
+    }
+  },
+  "rubric_total": 40.0,
+  "rubric_max": 40.0,
+  "grand_total": 100.0,
+  "blockers": []
+}

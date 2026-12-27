@@ -1,0 +1,15 @@
+{
+  "name": "leak_post_barrier_rule_update_into_checkpoint",
+  "description": "Subtle Chandy-Lamport alignment fault: allows post-barrier rule_update records on an already-aligned rule_channel to bypass the alignment buffer and mutate the rule table before other channels align, leaking post-barrier rule state into the checkpoint snapshot.",
+  "target_file": "engine.py",
+  "hunk": {
+    "target": "        # Chandy-Lamport barrier alignment: buffer all post-barrier records\n        # arriving on already-aligned channels until every channel aligns.\n        if self.active_barrier_id is not None and channel in self.aligned_channels:\n            self.alignment_buffer.append(rec)\n            return",
+    "replacement": "        # MUTATION FAULT: allow post-barrier rule_update to bypass alignment buffer\n        if self.active_barrier_id is not None and channel in self.aligned_channels and step_type != \"rule_update\":\n            self.alignment_buffer.append(rec)\n            return"
+  },
+  "expected_min_failed_cases": 2,
+  "expected_caught_cases": [
+    "core_11_chandy_lamport_barrier_alignment_rule_isolation",
+    "core_12_crash_recover_replay_exactly_once_with_duplicates",
+    "core_16_end_to_end_multi_partition_rules_barriers_crash_gc"
+  ]
+}

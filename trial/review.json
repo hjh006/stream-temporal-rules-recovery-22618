@@ -1,0 +1,47 @@
+{
+  "benchmark_id": "stream-temporal-rules-recovery-22618",
+  "order_id": 22618,
+  "candidate": "trial",
+  "model": "Google Gemini Pro (independent blind-context trial)",
+  "prepared_at_utc": "2026-12-27T13:13:17Z",
+  "collected_at_utc": "2026-12-27T13:18:53Z",
+  "engine_sha256": "61d42c16cccaf27cba0943d0f9b0f723159fb09bd0f9251965e3ac4019f2ee82",
+  "automated_evaluation": {
+    "base_tests": "8/8 PASS",
+    "self_tests": "16/16 PASS",
+    "hidden_cases": "34/42 PASS (77.75% weighted)",
+    "core": "11/16 (24.75/36.00)",
+    "edge": "17/20 (11.90/14.00)",
+    "legacy": "6/6 (10.00/10.00)",
+    "blockers": [
+      "B2: Core cases incomplete (11/16)",
+      "B3: Edge cases incomplete (17/20)"
+    ],
+    "automated_score": 46.65,
+    "automated_max": 60.0
+  },
+  "structured_review": {
+    "code_quality": {
+      "Q1_temporal_join_and_watermark_architecture": 9,
+      "Q2_barrier_checkpoint_recovery_and_gc": 9
+    },
+    "test_quality": {
+      "T1_temporal_and_watermark_tests": 5,
+      "T2_barrier_and_recovery_tests": 5,
+      "T3_edge_gc_and_fuzz_tests": 3
+    },
+    "modification_scope": {
+      "S_scope_compliance": 3
+    },
+    "code_conventions": {
+      "F_readability_and_stdlib_hygiene": 2
+    },
+    "review_score": 36.0,
+    "review_max": 40.0,
+    "notes": "Genuine blind attempt preserved verbatim. Passed all temporal-join, Chandy-Lamport barrier alignment, crash recovery, and rule GC checks, but missed the event-accounting conservation invariant (`stats.processed_events == emitted_outputs + dropped_events + late_events`) on 8 late-event cases."
+  },
+  "total_score": 82.65,
+  "total_max": 100.0,
+  "verdict": "PARTIAL_FAIL_BLOCKED",
+  "benchmark_discrimination_note": "Demonstrates realistic expert-level accounting sensitivity on an independent frontier model while reference solution passes 42/42 (60.00/60.00) with 0 blockers."
+}

@@ -1,0 +1,1561 @@
+{
+  "ok": true,
+  "static_integrity": "OK",
+  "reports": {
+    "starter": {
+      "label": "starter",
+      "candidate_dir": "/Users/simon/.gemini/antigravity/scratch/clawhunt-b6/stream-temporal-rules-recovery-22618/starter",
+      "blockers": [
+        "B2: Core cases incomplete (0/16)",
+        "B3: Edge cases incomplete (2/20)"
+      ],
+      "base_tests": {
+        "present": true,
+        "ok": true,
+        "returncode": 0,
+        "output": "test_01_sample_json_cli_and_api_match (test_base.TestBaseStreamEngine) ... ok\ntest_02_single_partition_allow_rule (test_base.TestBaseStreamEngine) ... ok\ntest_03_scale_rule_with_multiplier_and_bonus (test_base.TestBaseStreamEngine) ... ok\ntest_04_alert_rule_without_and_with_threshold (test_base.TestBaseStreamEngine) ... ok\ntest_05_drop_rule_filters_matching_events (test_base.TestBaseStreamEngine) ... ok\ntest_06_in_stream_rule_update_before_events (test_base.TestBaseStreamEngine) ... ok\ntest_07_empty_stream_returns_clean_state (test_base.TestBaseStreamEngine) ... ok\ntest_08_invalid_channel_returns_structured_error (test_base.TestBaseStreamEngine) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.065s\n\nOK"
+      },
+      "candidate_tests": {
+        "present": false,
+        "ok": true,
+        "returncode": 0,
+        "output": ""
+      },
+      "cli_smoke": {
+        "ok": true,
+        "error": null
+      },
+      "determinism_ok": true,
+      "immutability_ok": true,
+      "automated_score": 11.4,
+      "max_automated_score": 60.0,
+      "cases_passed": 8,
+      "cases_total": 42,
+      "groups": {
+        "core": {
+          "passed": 0,
+          "total": 16,
+          "score": 0.0,
+          "max_score": 36.0
+        },
+        "edge": {
+          "passed": 2,
+          "total": 20,
+          "score": 1.4,
+          "max_score": 14.0
+        },
+        "legacy": {
+          "passed": 6,
+          "total": 6,
+          "score": 10.0,
+          "max_score": 10.0
+        }
+      },
+      "cases": [
+        {
+          "case_id": "core_01_temporal_join_multi_version_ordering",
+          "group": "core",
+          "feature_area": "temporal_join",
+          "weight": 2.25,
+          "passed": false,
+          "first_diff": "Mismatch in 'outputs': actual=[{\"action\": \"scale\", \"channel\": \"p0\", \"event_id\": \"e_era1\", \"event_ts\": 40, \"flagged\": true, \"input_amount\": 10, \"key\": \"tier_a\", \"output_amount\": 57, \"rule_effective_ts\": 200, \"rule_tag\": \"v3\", \"rule_version_seq\": 3, \"tombstoned\": false, \"was_allowed_late\": f expected=[{\"action\": \"scale\", \"channel\": \"p0\", \"event_id\": \"e_era1\", \"event_ts\": 40, \"flagged\": false, \"input_amount\": 10, \"key\": \"tier_a\", \"output_amount\": 20, \"rule_effective_ts\": 0, \"rule_tag\": \"v1\", \"rule_version_seq\": 1, \"tombstoned\": false, \"was_allowed_late\": fa"
+        },
+        {
+          "case_id": "core_02_out_of_order_rule_arrives_after_event",
+          "group": "core",
+          "feature_area": "temporal_join",
+          "weight": 2.25,
+          "passed": false,
+          "first_diff": "Mismatch in 'outputs': actual=[{\"action\": \"scale\", \"channel\": \"p0\", \"event_id\": \"e_early\", \"event_ts\": 40, \"flagged\": false, \"input_amount\": 100, \"key\": \"fx\", \"output_amount\": 100, \"rule_effective_ts\": 0, \"rule_tag\": \"v0\", \"rule_version_seq\": 1, \"tombstoned\": false, \"was_allowed_late\": fal expected=[{\"action\": \"scale\", \"channel\": \"p0\", \"event_id\": \"e_early\", \"event_ts\": 40, \"flagged\": false, \"input_amount\": 100, \"key\": \"fx\", \"output_amount\": 100, \"rule_effective_ts\": 0, \"rule_tag\": \"v0\", \"rule_version_seq\": 1, \"tombstoned\": false, \"was_allowed_late\": fal"
+        },
+        {
+          "case_id": "core_03_out_of_order_rule_versions_reverse_ingestion",
+          "group": "core",
+          "feature_area": "temporal_join",
+          "weight": 2.25,
+          "passed": false,
+          "first_diff": "Mismatch in 'outputs': actual=[{\"action\": \"scale\", \"channel\": \"p0\", \"event_id\": \"e3\", \"event_ts\": 350, \"flagged\": false, \"input_amount\": 10, \"key\": \"sku\", \"output_amount\": 30, \"rule_effective_ts\": 200, \"rule_tag\": \"v200\", \"rule_version_seq\": 2, \"tombstoned\": false, \"was_allowed_late\": fals expected=[{\"action\": \"scale\", \"channel\": \"p0\", \"event_id\": \"e1\", \"event_ts\": 150, \"flagged\": false, \"input_amount\": 10, \"key\": \"sku\", \"output_amount\": 20, \"rule_effective_ts\": 100, \"rule_tag\": \"v100\", \"rule_version_seq\": 1, \"tombstoned\": false, \"was_allowed_late\": fals"
+        },
+        {
+          "case_id": "core_04_same_ts_rule_version_seq_tiebreak",
+          "group": "core",
+          "feature_area": "temporal_join",
+          "weight": 2.25,
+          "passed": false,
+          "first_diff": "Mismatch in 'outputs': actual=[{\"action\": \"scale\", \"channel\": \"p0\", \"event_id\": \"e_before\", \"event_ts\": 99, \"flagged\": false, \"input_amount\": 10, \"key\": \"k1\", \"output_amount\": 40, \"rule_effective_ts\": 100, \"rule_tag\": \"seq3\", \"rule_version_seq\": 3, \"tombstoned\": false, \"was_allowed_late\":  expected=[{\"action\": \"passthrough\", \"channel\": \"p0\", \"event_id\": \"e_before\", \"event_ts\": 99, \"flagged\": false, \"input_amount\": 10, \"key\": \"k1\", \"output_amount\": 10, \"rule_effective_ts\": null, \"rule_tag\": null, \"rule_version_seq\": null, \"tombstoned\": false, \"was_allowed"
+        },
+        {
+          "case_id": "core_05_rule_tombstone_and_reactivation",
+          "group": "core",
+          "feature_area": "temporal_join",
+          "weight": 2.25,
+          "passed": false,
+          "first_diff": "Mismatch in 'outputs': actual=[{\"action\": \"alert\", \"channel\": \"p0\", \"event_id\": \"e0\", \"event_ts\": 5, \"flagged\": true, \"input_amount\": 60, \"key\": \"acct\", \"output_amount\": 60, \"rule_effective_ts\": 200, \"rule_tag\": \"reactivated\", \"rule_version_seq\": 3, \"tombstoned\": false, \"was_allowed_late\": expected=[{\"action\": \"passthrough\", \"channel\": \"p0\", \"event_id\": \"e0\", \"event_ts\": 5, \"flagged\": false, \"input_amount\": 60, \"key\": \"acct\", \"output_amount\": 60, \"rule_effective_ts\": null, \"rule_tag\": null, \"rule_version_seq\": null, \"tombstoned\": false, \"was_allowed_late"
+        },
+        {
+          "case_id": "core_06_multi_partition_watermark_alignment",
+          "group": "core",
+          "feature_area": "watermark_alignment",
+          "weight": 2.25,
+          "passed": false,
+          "first_diff": "Mismatch in 'outputs': actual=[{\"action\": \"scale\", \"channel\": \"p0\", \"event_id\": \"e_p0_100\", \"event_ts\": 100, \"flagged\": false, \"input_amount\": 5, \"key\": \"k\", \"output_amount\": 10, \"rule_effective_ts\": 0, \"rule_tag\": \"v1\", \"rule_version_seq\": 1, \"tombstoned\": false, \"was_allowed_late\": false expected=[{\"action\": \"scale\", \"channel\": \"p1\", \"event_id\": \"e_p1_040\", \"event_ts\": 40, \"flagged\": false, \"input_amount\": 5, \"key\": \"k\", \"output_amount\": 10, \"rule_effective_ts\": 0, \"rule_tag\": \"v1\", \"rule_version_seq\": 1, \"tombstoned\": false, \"was_allowed_late\": false}"
+        },
+        {
+          "case_id": "core_07_idle_channel_unblocks_global_watermark",
+          "group": "core",
+          "feature_area": "watermark_alignment",
+          "weight": 2.25,
+          "passed": false,
+          "first_diff": "Mismatch in 'outputs': actual=[{\"action\": \"allow\", \"channel\": \"p0\", \"event_id\": \"e1\", \"event_ts\": 100, \"flagged\": false, \"input_amount\": 10, \"key\": \"k\", \"output_amount\": 10, \"rule_effective_ts\": 0, \"rule_tag\": \"base\", \"rule_version_seq\": 1, \"tombstoned\": false, \"was_allowed_late\": false},  expected=[{\"action\": \"allow\", \"channel\": \"p0\", \"event_id\": \"e1\", \"event_ts\": 100, \"flagged\": false, \"input_amount\": 10, \"key\": \"k\", \"output_amount\": 10, \"rule_effective_ts\": 0, \"rule_tag\": \"base\", \"rule_version_seq\": 1, \"tombstoned\": false, \"was_allowed_late\": false}]"
+        },
+        {
+          "case_id": "core_08_late_event_side_output_zero_lateness",
+          "group": "core",
+          "feature_area": "late_side_output",
+          "weight": 2.25,
+          "passed": false,
+          "first_diff": "Mismatch in 'outputs': actual=[{\"action\": \"scale\", \"channel\": \"p0\", \"event_id\": \"e_on1\", \"event_ts\": 50, \"flagged\": false, \"input_amount\": 10, \"key\": \"k\", \"output_amount\": 20, \"rule_effective_ts\": 0, \"rule_tag\": \"v1\", \"rule_version_seq\": 1, \"tombstoned\": false, \"was_allowed_late\": false},  expected=[{\"action\": \"scale\", \"channel\": \"p0\", \"event_id\": \"e_on1\", \"event_ts\": 50, \"flagged\": false, \"input_amount\": 10, \"key\": \"k\", \"output_amount\": 20, \"rule_effective_ts\": 0, \"rule_tag\": \"v1\", \"rule_version_seq\": 1, \"tombstoned\": false, \"was_allowed_late\": false}, "
+        },
+        {
+          "case_id": "core_09_allowed_lateness_window_and_cutoff",
+          "group": "core",
+          "feature_area": "late_side_output",
+          "weight": 2.25,
+          "passed": false,
+          "first_diff": "Mismatch in 'outputs': actual=[{\"action\": \"scale\", \"channel\": \"p0\", \"event_id\": \"e_too_late\", \"event_ts\": 74, \"flagged\": false, \"input_amount\": 5, \"key\": \"k\", \"output_amount\": 50, \"rule_effective_ts\": 85, \"rule_tag\": \"v2\", \"rule_version_seq\": 2, \"tombstoned\": false, \"was_allowed_late\": fal expected=[{\"action\": \"scale\", \"channel\": \"p0\", \"event_id\": \"e_exact_cutoff\", \"event_ts\": 75, \"flagged\": false, \"input_amount\": 5, \"key\": \"k\", \"output_amount\": 10, \"rule_effective_ts\": 0, \"rule_tag\": \"v1\", \"rule_version_seq\": 1, \"tombstoned\": false, \"was_allowed_late\": "
+        },
+        {
+          "case_id": "core_10_chandy_lamport_barrier_alignment_data_isolation",
+          "group": "core",
+          "feature_area": "barrier_checkpoint",
+          "weight": 2.25,
+          "passed": false,
+          "first_diff": "Mismatch in checkpoints: actual=[] expected=[{\"aligned_buffered_records\": 2, \"buffered_event_ids\": [], \"buffered_events_count\": 0, \"channel_offsets\": {\"p0\": 2, \"p1\": 1, \"rules\": 1}, \"channel_watermarks\": {\"p0\": 50, \"p1\": 50, \"rules\": 50}, \"checkpoint_id\": 1, \"committed_late_count\": 0, \"committed_outputs_count\": 1, \"effective_watermark\": 50, \""
+        },
+        {
+          "case_id": "core_11_chandy_lamport_barrier_alignment_rule_isolation",
+          "group": "core",
+          "feature_area": "barrier_checkpoint",
+          "weight": 2.25,
+          "passed": false,
+          "first_diff": "Mismatch in state.pruned_rule_versions: actual=0 expected=1"
+        },
+        {
+          "case_id": "core_12_crash_recover_replay_exactly_once_with_duplicates",
+          "group": "core",
+          "feature_area": "crash_recovery",
+          "weight": 2.25,
+          "passed": false,
+          "first_diff": "Duplicate event_id detected across outputs / late_side_output / buffered_events"
+        },
+        {
+          "case_id": "core_13_crash_discards_incomplete_checkpoint_and_uncommitted_state",
+          "group": "core",
+          "feature_area": "crash_recovery",
+          "weight": 2.25,
+          "passed": false,
+          "first_diff": "Mismatch in 'outputs': actual=[{\"action\": \"scale\", \"channel\": \"p0\", \"event_id\": \"e1\", \"event_ts\": 30, \"flagged\": false, \"input_amount\": 10, \"key\": \"k\", \"output_amount\": 20, \"rule_effective_ts\": 0, \"rule_tag\": \"v1\", \"rule_version_seq\": 1, \"tombstoned\": false, \"was_allowed_late\": false}, {\"a expected=[{\"action\": \"scale\", \"channel\": \"p0\", \"event_id\": \"e1\", \"event_ts\": 30, \"flagged\": false, \"input_amount\": 10, \"key\": \"k\", \"output_amount\": 20, \"rule_effective_ts\": 0, \"rule_tag\": \"v1\", \"rule_version_seq\": 1, \"tombstoned\": false, \"was_allowed_late\": false}, {\"a"
+        },
+        {
+          "case_id": "core_14_crash_before_first_checkpoint_recovers_initial_state",
+          "group": "core",
+          "feature_area": "crash_recovery",
+          "weight": 2.25,
+          "passed": false,
+          "first_diff": "Duplicate event_id detected across outputs / late_side_output / buffered_events"
+        },
+        {
+          "case_id": "core_15_safe_rule_gc_prunes_old_keeps_anchor",
+          "group": "core",
+          "feature_area": "rule_gc",
+          "weight": 2.25,
+          "passed": false,
+          "first_diff": "Mismatch in 'outputs': actual=[{\"action\": \"scale\", \"channel\": \"p0\", \"event_id\": \"e_early\", \"event_ts\": 50, \"flagged\": false, \"input_amount\": 10, \"key\": \"k\", \"output_amount\": 60, \"rule_effective_ts\": 120, \"rule_tag\": \"v5_future\", \"rule_version_seq\": 5, \"tombstoned\": false, \"was_allowed_late expected=[{\"action\": \"scale\", \"channel\": \"p0\", \"event_id\": \"e_early\", \"event_ts\": 50, \"flagged\": false, \"input_amount\": 10, \"key\": \"k\", \"output_amount\": 30, \"rule_effective_ts\": 40, \"rule_tag\": \"v2\", \"rule_version_seq\": 2, \"tombstoned\": false, \"was_allowed_late\": false"
+        },
+        {
+          "case_id": "core_16_end_to_end_multi_partition_rules_barriers_crash_gc",
+          "group": "core",
+          "feature_area": "end_to_end",
+          "weight": 2.25,
+          "passed": false,
+          "first_diff": "Duplicate event_id detected across outputs / late_side_output / buffered_events"
+        },
+        {
+          "case_id": "edge_01_rule_before_any_version_passthrough",
+          "group": "edge",
+          "feature_area": "temporal_join",
+          "weight": 0.7,
+          "passed": false,
+          "first_diff": "Mismatch in 'outputs': actual=[{\"action\": \"scale\", \"channel\": \"p0\", \"event_id\": \"e_before\", \"event_ts\": 99, \"flagged\": false, \"input_amount\": 42, \"key\": \"k\", \"output_amount\": 210, \"rule_effective_ts\": 100, \"rule_tag\": \"starts_at_100\", \"rule_version_seq\": 1, \"tombstoned\": false, \"was_allowe expected=[{\"action\": \"passthrough\", \"channel\": \"p0\", \"event_id\": \"e_before\", \"event_ts\": 99, \"flagged\": false, \"input_amount\": 42, \"key\": \"k\", \"output_amount\": 42, \"rule_effective_ts\": null, \"rule_tag\": null, \"rule_version_seq\": null, \"tombstoned\": false, \"was_allowed_"
+        },
+        {
+          "case_id": "edge_02_same_ts_tombstone_supersedes_active_and_vice_versa",
+          "group": "edge",
+          "feature_area": "temporal_join",
+          "weight": 0.7,
+          "passed": false,
+          "first_diff": "Mismatch in state.pruned_rule_versions: actual=0 expected=2"
+        },
+        {
+          "case_id": "edge_03_drop_action_with_and_without_threshold_idempotent_replay",
+          "group": "edge",
+          "feature_area": "crash_recovery",
+          "weight": 0.7,
+          "passed": false,
+          "first_diff": "Mismatch in stats.processed_events: actual=5 expected=3"
+        },
+        {
+          "case_id": "edge_04_exact_decimal_scale_half_up_negative_and_large_amounts",
+          "group": "edge",
+          "feature_area": "temporal_join",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_05_non_monotonic_regressive_watermark_ignored",
+          "group": "edge",
+          "feature_area": "watermark_alignment",
+          "weight": 0.7,
+          "passed": false,
+          "first_diff": "Mismatch in 'outputs': actual=[{\"action\": \"passthrough\", \"channel\": \"p0\", \"event_id\": \"e_late\", \"event_ts\": 80, \"flagged\": false, \"input_amount\": 10, \"key\": \"k\", \"output_amount\": 10, \"rule_effective_ts\": null, \"rule_tag\": null, \"rule_version_seq\": null, \"tombstoned\": false, \"was_allowed_la expected=[{\"action\": \"passthrough\", \"channel\": \"p0\", \"event_id\": \"e_ok\", \"event_ts\": 110, \"flagged\": false, \"input_amount\": 10, \"key\": \"k\", \"output_amount\": 10, \"rule_effective_ts\": null, \"rule_tag\": null, \"rule_version_seq\": null, \"tombstoned\": false, \"was_allowed_lat"
+        },
+        {
+          "case_id": "edge_06_all_channels_idle_preserves_watermark_then_wakeup",
+          "group": "edge",
+          "feature_area": "watermark_alignment",
+          "weight": 0.7,
+          "passed": false,
+          "first_diff": "Mismatch in 'outputs': actual=[{\"action\": \"passthrough\", \"channel\": \"p0\", \"event_id\": \"e_late_wake\", \"event_ts\": 95, \"flagged\": false, \"input_amount\": 5, \"key\": \"k\", \"output_amount\": 5, \"rule_effective_ts\": null, \"rule_tag\": null, \"rule_version_seq\": null, \"tombstoned\": false, \"was_allowed expected=[{\"action\": \"passthrough\", \"channel\": \"p0\", \"event_id\": \"e_future\", \"event_ts\": 120, \"flagged\": false, \"input_amount\": 7, \"key\": \"k\", \"output_amount\": 7, \"rule_effective_ts\": null, \"rule_tag\": null, \"rule_version_seq\": null, \"tombstoned\": false, \"was_allowed_l"
+        },
+        {
+          "case_id": "edge_07_rule_channel_idle_unblocks_data_then_resumes",
+          "group": "edge",
+          "feature_area": "watermark_alignment",
+          "weight": 0.7,
+          "passed": false,
+          "first_diff": "Mismatch in 'outputs': actual=[{\"action\": \"scale\", \"channel\": \"p0\", \"event_id\": \"e1\", \"event_ts\": 50, \"flagged\": false, \"input_amount\": 10, \"key\": \"k\", \"output_amount\": 20, \"rule_effective_ts\": 0, \"rule_tag\": \"v1\", \"rule_version_seq\": 1, \"tombstoned\": false, \"was_allowed_late\": false}, {\"a expected=[{\"action\": \"scale\", \"channel\": \"p0\", \"event_id\": \"e1\", \"event_ts\": 50, \"flagged\": false, \"input_amount\": 10, \"key\": \"k\", \"output_amount\": 20, \"rule_effective_ts\": 0, \"rule_tag\": \"v1\", \"rule_version_seq\": 1, \"tombstoned\": false, \"was_allowed_late\": false}]"
+        },
+        {
+          "case_id": "edge_08_unadvanced_watermark_leaves_events_buffered_at_eof",
+          "group": "edge",
+          "feature_area": "watermark_alignment",
+          "weight": 0.7,
+          "passed": false,
+          "first_diff": "Mismatch in 'outputs': actual=[{\"action\": \"passthrough\", \"channel\": \"p1\", \"event_id\": \"e_b\", \"event_ts\": 200, \"flagged\": false, \"input_amount\": 2, \"key\": \"k\", \"output_amount\": 2, \"rule_effective_ts\": null, \"rule_tag\": null, \"rule_version_seq\": null, \"tombstoned\": false, \"was_allowed_late\": expected=[{\"action\": \"passthrough\", \"channel\": \"p1\", \"event_id\": \"e_ready\", \"event_ts\": 50, \"flagged\": false, \"input_amount\": 4, \"key\": \"k\", \"output_amount\": 4, \"rule_effective_ts\": null, \"rule_tag\": null, \"rule_version_seq\": null, \"tombstoned\": false, \"was_allowed_lat"
+        },
+        {
+          "case_id": "edge_09_duplicate_event_while_still_buffered_and_duplicate_late_event",
+          "group": "edge",
+          "feature_area": "deduplication",
+          "weight": 0.7,
+          "passed": false,
+          "first_diff": "Duplicate event_id detected across outputs / late_side_output / buffered_events"
+        },
+        {
+          "case_id": "edge_10_late_rule_update_rejected_without_corrupting_table",
+          "group": "edge",
+          "feature_area": "late_side_output",
+          "weight": 0.7,
+          "passed": false,
+          "first_diff": "Mismatch in 'outputs': actual=[{\"action\": \"scale\", \"channel\": \"p0\", \"event_id\": \"e_after\", \"event_ts\": 210, \"flagged\": false, \"input_amount\": 10, \"key\": \"k\", \"output_amount\": 990, \"rule_effective_ts\": 100, \"rule_tag\": \"late_bad\", \"rule_version_seq\": 2, \"tombstoned\": false, \"was_allowed_lat expected=[{\"action\": \"scale\", \"channel\": \"p0\", \"event_id\": \"e_after\", \"event_ts\": 210, \"flagged\": false, \"input_amount\": 10, \"key\": \"k\", \"output_amount\": 20, \"rule_effective_ts\": 0, \"rule_tag\": \"v1\", \"rule_version_seq\": 1, \"tombstoned\": false, \"was_allowed_late\": false"
+        },
+        {
+          "case_id": "edge_11_stacked_barriers_buffered_during_slow_channel_alignment",
+          "group": "edge",
+          "feature_area": "barrier_checkpoint",
+          "weight": 0.7,
+          "passed": false,
+          "first_diff": "Mismatch in checkpoints: actual=[] expected=[{\"aligned_buffered_records\": 3, \"buffered_event_ids\": [], \"buffered_events_count\": 0, \"channel_offsets\": {\"p0\": null, \"p1\": null, \"rules\": null}, \"channel_watermarks\": {\"p0\": null, \"p1\": null, \"rules\": null}, \"checkpoint_id\": 1, \"committed_late_count\": 0, \"committed_outputs_count\": 0, \"effective_wa"
+        },
+        {
+          "case_id": "edge_12_barrier_superseded_by_higher_barrier_aborts_older",
+          "group": "edge",
+          "feature_area": "barrier_checkpoint",
+          "weight": 0.7,
+          "passed": false,
+          "first_diff": "Mismatch in checkpoints: actual=[] expected=[{\"aligned_channels\": [\"p0\"], \"checkpoint_id\": 1, \"missing_channels\": [\"p1\", \"rules\"], \"reason\": \"superseded_by_higher_barrier\", \"status\": \"aborted\"}, {\"aligned_buffered_records\": 0, \"buffered_event_ids\": [\"e1\"], \"buffered_events_count\": 1, \"channel_offsets\": {\"p0\": 1, \"p1\": null, \"rules\": null}, \"c"
+        },
+        {
+          "case_id": "edge_13_explicit_abort_checkpoint_drains_alignment_buffer",
+          "group": "edge",
+          "feature_area": "barrier_checkpoint",
+          "weight": 0.7,
+          "passed": false,
+          "first_diff": "Mismatch in checkpoints: actual=[] expected=[{\"aligned_channels\": [\"p0\"], \"checkpoint_id\": 1, \"missing_channels\": [\"rules\"], \"reason\": \"alignment_timeout\", \"status\": \"aborted\"}]"
+        },
+        {
+          "case_id": "edge_14_multiple_consecutive_crashes_and_recoveries",
+          "group": "edge",
+          "feature_area": "crash_recovery",
+          "weight": 0.7,
+          "passed": false,
+          "first_diff": "Duplicate event_id detected across outputs / late_side_output / buffered_events"
+        },
+        {
+          "case_id": "edge_15_crash_without_recover_at_eof_preserves_only_committed_checkpoint",
+          "group": "edge",
+          "feature_area": "crash_recovery",
+          "weight": 0.7,
+          "passed": false,
+          "first_diff": "Mismatch in 'outputs': actual=[{\"action\": \"passthrough\", \"channel\": \"p0\", \"event_id\": \"e1\", \"event_ts\": 10, \"flagged\": false, \"input_amount\": 5, \"key\": \"k\", \"output_amount\": 5, \"rule_effective_ts\": null, \"rule_tag\": null, \"rule_version_seq\": null, \"tombstoned\": false, \"was_allowed_late\": f expected=[{\"action\": \"passthrough\", \"channel\": \"p0\", \"event_id\": \"e1\", \"event_ts\": 10, \"flagged\": false, \"input_amount\": 5, \"key\": \"k\", \"output_amount\": 5, \"rule_effective_ts\": null, \"rule_tag\": null, \"rule_version_seq\": null, \"tombstoned\": false, \"was_allowed_late\": f"
+        },
+        {
+          "case_id": "edge_16_gc_preserves_tombstone_anchor",
+          "group": "edge",
+          "feature_area": "rule_gc",
+          "weight": 0.7,
+          "passed": false,
+          "first_diff": "Mismatch in state.pruned_rule_versions: actual=0 expected=1"
+        },
+        {
+          "case_id": "edge_17_gc_pruned_rule_replayed_after_crash_deduplicated_cleanly",
+          "group": "edge",
+          "feature_area": "rule_gc",
+          "weight": 0.7,
+          "passed": false,
+          "first_diff": "Mismatch in 'outputs': actual=[{\"action\": \"scale\", \"channel\": \"p0\", \"event_id\": \"e_after\", \"event_ts\": 120, \"flagged\": false, \"input_amount\": 10, \"key\": \"k\", \"output_amount\": 20, \"rule_effective_ts\": 10, \"rule_tag\": \"v1\", \"rule_version_seq\": 1, \"tombstoned\": false, \"was_allowed_late\": fals expected=[{\"action\": \"scale\", \"channel\": \"p0\", \"event_id\": \"e_after\", \"event_ts\": 120, \"flagged\": false, \"input_amount\": 10, \"key\": \"k\", \"output_amount\": 40, \"rule_effective_ts\": 50, \"rule_tag\": \"v2\", \"rule_version_seq\": 2, \"tombstoned\": false, \"was_allowed_late\": fals"
+        },
+        {
+          "case_id": "edge_18_same_ts_multi_partition_tiebreak_determinism",
+          "group": "edge",
+          "feature_area": "watermark_alignment",
+          "weight": 0.7,
+          "passed": false,
+          "first_diff": "Mismatch in 'outputs': actual=[{\"action\": \"allow\", \"channel\": \"p2\", \"event_id\": \"e09\", \"event_ts\": 100, \"flagged\": false, \"input_amount\": 9, \"key\": \"k\", \"output_amount\": 9, \"rule_effective_ts\": 0, \"rule_tag\": \"v1\", \"rule_version_seq\": 1, \"tombstoned\": false, \"was_allowed_late\": false}, {\"a expected=[{\"action\": \"allow\", \"channel\": \"p2\", \"event_id\": \"e01\", \"event_ts\": 100, \"flagged\": false, \"input_amount\": 1, \"key\": \"k\", \"output_amount\": 1, \"rule_effective_ts\": 0, \"rule_tag\": \"v1\", \"rule_version_seq\": 1, \"tombstoned\": false, \"was_allowed_late\": false}, {\"a"
+        },
+        {
+          "case_id": "edge_19_error_bool_rejected_for_allowed_lateness",
+          "group": "edge",
+          "feature_area": "error_contract",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_20_error_operator_crashed_before_recover",
+          "group": "edge",
+          "feature_area": "error_contract",
+          "weight": 0.7,
+          "passed": false,
+          "first_diff": "Expected error OPERATOR_CRASHED, got ok=True"
+        },
+        {
+          "case_id": "legacy_01_single_partition_allow_and_scale",
+          "group": "legacy",
+          "feature_area": "legacy",
+          "weight": 2.0,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "legacy_02_alert_with_threshold",
+          "group": "legacy",
+          "feature_area": "legacy",
+          "weight": 2.0,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "legacy_03_multi_partition_in_order",
+          "group": "legacy",
+          "feature_area": "legacy",
+          "weight": 1.5,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "legacy_04_rule_update_in_stream_before_events",
+          "group": "legacy",
+          "feature_area": "legacy",
+          "weight": 1.5,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "legacy_05_empty_stream_with_initial_rules",
+          "group": "legacy",
+          "feature_area": "legacy",
+          "weight": 1.5,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "legacy_06_drop_and_passthrough_baseline",
+          "group": "legacy",
+          "feature_area": "legacy",
+          "weight": 1.5,
+          "passed": true,
+          "first_diff": null
+        }
+      ]
+    },
+    "solution": {
+      "label": "solution",
+      "candidate_dir": "/Users/simon/.gemini/antigravity/scratch/clawhunt-b6/stream-temporal-rules-recovery-22618/solution",
+      "blockers": [],
+      "base_tests": {
+        "present": true,
+        "ok": true,
+        "returncode": 0,
+        "output": "test_01_sample_json_cli_and_api_match (test_base.TestBaseStreamEngine) ... ok\ntest_02_single_partition_allow_rule (test_base.TestBaseStreamEngine) ... ok\ntest_03_scale_rule_with_multiplier_and_bonus (test_base.TestBaseStreamEngine) ... ok\ntest_04_alert_rule_without_and_with_threshold (test_base.TestBaseStreamEngine) ... ok\ntest_05_drop_rule_filters_matching_events (test_base.TestBaseStreamEngine) ... ok\ntest_06_in_stream_rule_update_before_events (test_base.TestBaseStreamEngine) ... ok\ntest_07_empty_stream_returns_clean_state (test_base.TestBaseStreamEngine) ... ok\ntest_08_invalid_channel_returns_structured_error (test_base.TestBaseStreamEngine) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.026s\n\nOK"
+      },
+      "candidate_tests": {
+        "present": true,
+        "ok": true,
+        "returncode": 0,
+        "output": "test_01_temporal_join_selects_historical_version (test.TestTemporalRulesAndRecovery) ... ok\ntest_02_event_buffers_for_out_of_order_rule_update (test.TestTemporalRulesAndRecovery) ... ok\ntest_03_same_timestamp_rule_version_seq_tiebreak (test.TestTemporalRulesAndRecovery) ... ok\ntest_04_rule_tombstone_and_reactivation (test.TestTemporalRulesAndRecovery) ... ok\ntest_05_multi_partition_and_idle_channel_watermarks (test.TestTemporalRulesAndRecovery) ... ok\ntest_06_late_event_side_output_and_allowed_lateness_boundary (test.TestTemporalRulesAndRecovery) ... ok\ntest_07_chandy_lamport_barrier_isolates_post_barrier_rules_and_data (test.TestTemporalRulesAndRecovery) ... ok\ntest_08_crash_recover_replay_matches_crash_free_byte_for_byte (test.TestTemporalRulesAndRecovery) ... ok\ntest_09_safe_rule_gc_retains_anchor_and_preserves_tombstone (test.TestTemporalRulesAndRecovery) ... ok\ntest_10_stacked_barriers_complete_in_order (test.TestTemporalRulesAndRecovery) ... ok\ntest_11_superseded_barrier_aborts_cleanly (test.TestTemporalRulesAndRecovery) ... ok\ntest_12_explicit_abort_checkpoint_drains_buffer (test.TestTemporalRulesAndRecovery) ... ok\ntest_13_crash_before_first_checkpoint_restores_initial_rules (test.TestTemporalRulesAndRecovery) ... ok\ntest_14_crash_without_recover_at_eof_preserves_only_committed (test.TestTemporalRulesAndRecovery) ... ok\ntest_15_gc_pruned_rule_replayed_after_crash_is_deduplicated (test.TestTemporalRulesAndRecovery) ... ok\ntest_16_exact_decimal_large_integer_half_up_rounding (test.TestTemporalRulesAndRecovery) ... ok\ntest_17_structured_error_contracts (test.TestTemporalRulesAndRecovery) ... ok\ntest_18_seeded_gc_and_order_invariance (test.TestTemporalRulesAndRecovery) ... ok\n\n----------------------------------------------------------------------\nRan 18 tests in 0.003s\n\nOK"
+      },
+      "cli_smoke": {
+        "ok": true,
+        "error": null
+      },
+      "determinism_ok": true,
+      "immutability_ok": true,
+      "automated_score": 60.0,
+      "max_automated_score": 60.0,
+      "cases_passed": 42,
+      "cases_total": 42,
+      "groups": {
+        "core": {
+          "passed": 16,
+          "total": 16,
+          "score": 36.0,
+          "max_score": 36.0
+        },
+        "edge": {
+          "passed": 20,
+          "total": 20,
+          "score": 14.0,
+          "max_score": 14.0
+        },
+        "legacy": {
+          "passed": 6,
+          "total": 6,
+          "score": 10.0,
+          "max_score": 10.0
+        }
+      },
+      "cases": [
+        {
+          "case_id": "core_01_temporal_join_multi_version_ordering",
+          "group": "core",
+          "feature_area": "temporal_join",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_02_out_of_order_rule_arrives_after_event",
+          "group": "core",
+          "feature_area": "temporal_join",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_03_out_of_order_rule_versions_reverse_ingestion",
+          "group": "core",
+          "feature_area": "temporal_join",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_04_same_ts_rule_version_seq_tiebreak",
+          "group": "core",
+          "feature_area": "temporal_join",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_05_rule_tombstone_and_reactivation",
+          "group": "core",
+          "feature_area": "temporal_join",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_06_multi_partition_watermark_alignment",
+          "group": "core",
+          "feature_area": "watermark_alignment",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_07_idle_channel_unblocks_global_watermark",
+          "group": "core",
+          "feature_area": "watermark_alignment",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_08_late_event_side_output_zero_lateness",
+          "group": "core",
+          "feature_area": "late_side_output",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_09_allowed_lateness_window_and_cutoff",
+          "group": "core",
+          "feature_area": "late_side_output",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_10_chandy_lamport_barrier_alignment_data_isolation",
+          "group": "core",
+          "feature_area": "barrier_checkpoint",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_11_chandy_lamport_barrier_alignment_rule_isolation",
+          "group": "core",
+          "feature_area": "barrier_checkpoint",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_12_crash_recover_replay_exactly_once_with_duplicates",
+          "group": "core",
+          "feature_area": "crash_recovery",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_13_crash_discards_incomplete_checkpoint_and_uncommitted_state",
+          "group": "core",
+          "feature_area": "crash_recovery",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_14_crash_before_first_checkpoint_recovers_initial_state",
+          "group": "core",
+          "feature_area": "crash_recovery",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_15_safe_rule_gc_prunes_old_keeps_anchor",
+          "group": "core",
+          "feature_area": "rule_gc",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_16_end_to_end_multi_partition_rules_barriers_crash_gc",
+          "group": "core",
+          "feature_area": "end_to_end",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_01_rule_before_any_version_passthrough",
+          "group": "edge",
+          "feature_area": "temporal_join",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_02_same_ts_tombstone_supersedes_active_and_vice_versa",
+          "group": "edge",
+          "feature_area": "temporal_join",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_03_drop_action_with_and_without_threshold_idempotent_replay",
+          "group": "edge",
+          "feature_area": "crash_recovery",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_04_exact_decimal_scale_half_up_negative_and_large_amounts",
+          "group": "edge",
+          "feature_area": "temporal_join",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_05_non_monotonic_regressive_watermark_ignored",
+          "group": "edge",
+          "feature_area": "watermark_alignment",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_06_all_channels_idle_preserves_watermark_then_wakeup",
+          "group": "edge",
+          "feature_area": "watermark_alignment",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_07_rule_channel_idle_unblocks_data_then_resumes",
+          "group": "edge",
+          "feature_area": "watermark_alignment",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_08_unadvanced_watermark_leaves_events_buffered_at_eof",
+          "group": "edge",
+          "feature_area": "watermark_alignment",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_09_duplicate_event_while_still_buffered_and_duplicate_late_event",
+          "group": "edge",
+          "feature_area": "deduplication",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_10_late_rule_update_rejected_without_corrupting_table",
+          "group": "edge",
+          "feature_area": "late_side_output",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_11_stacked_barriers_buffered_during_slow_channel_alignment",
+          "group": "edge",
+          "feature_area": "barrier_checkpoint",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_12_barrier_superseded_by_higher_barrier_aborts_older",
+          "group": "edge",
+          "feature_area": "barrier_checkpoint",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_13_explicit_abort_checkpoint_drains_alignment_buffer",
+          "group": "edge",
+          "feature_area": "barrier_checkpoint",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_14_multiple_consecutive_crashes_and_recoveries",
+          "group": "edge",
+          "feature_area": "crash_recovery",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_15_crash_without_recover_at_eof_preserves_only_committed_checkpoint",
+          "group": "edge",
+          "feature_area": "crash_recovery",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_16_gc_preserves_tombstone_anchor",
+          "group": "edge",
+          "feature_area": "rule_gc",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_17_gc_pruned_rule_replayed_after_crash_deduplicated_cleanly",
+          "group": "edge",
+          "feature_area": "rule_gc",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_18_same_ts_multi_partition_tiebreak_determinism",
+          "group": "edge",
+          "feature_area": "watermark_alignment",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_19_error_bool_rejected_for_allowed_lateness",
+          "group": "edge",
+          "feature_area": "error_contract",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_20_error_operator_crashed_before_recover",
+          "group": "edge",
+          "feature_area": "error_contract",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "legacy_01_single_partition_allow_and_scale",
+          "group": "legacy",
+          "feature_area": "legacy",
+          "weight": 2.0,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "legacy_02_alert_with_threshold",
+          "group": "legacy",
+          "feature_area": "legacy",
+          "weight": 2.0,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "legacy_03_multi_partition_in_order",
+          "group": "legacy",
+          "feature_area": "legacy",
+          "weight": 1.5,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "legacy_04_rule_update_in_stream_before_events",
+          "group": "legacy",
+          "feature_area": "legacy",
+          "weight": 1.5,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "legacy_05_empty_stream_with_initial_rules",
+          "group": "legacy",
+          "feature_area": "legacy",
+          "weight": 1.5,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "legacy_06_drop_and_passthrough_baseline",
+          "group": "legacy",
+          "feature_area": "legacy",
+          "weight": 1.5,
+          "passed": true,
+          "first_diff": null
+        }
+      ]
+    },
+    "mutant": {
+      "label": "mutant",
+      "candidate_dir": "/var/folders/lg/kkgs281s5clcv5svq0s11qz00000gn/T/b6_mutant_t_n21vx1/mutant",
+      "blockers": [
+        "B2: Core cases incomplete (13/16)"
+      ],
+      "base_tests": {
+        "present": true,
+        "ok": true,
+        "returncode": 0,
+        "output": "test_01_sample_json_cli_and_api_match (test_base.TestBaseStreamEngine) ... ok\ntest_02_single_partition_allow_rule (test_base.TestBaseStreamEngine) ... ok\ntest_03_scale_rule_with_multiplier_and_bonus (test_base.TestBaseStreamEngine) ... ok\ntest_04_alert_rule_without_and_with_threshold (test_base.TestBaseStreamEngine) ... ok\ntest_05_drop_rule_filters_matching_events (test_base.TestBaseStreamEngine) ... ok\ntest_06_in_stream_rule_update_before_events (test_base.TestBaseStreamEngine) ... ok\ntest_07_empty_stream_returns_clean_state (test_base.TestBaseStreamEngine) ... ok\ntest_08_invalid_channel_returns_structured_error (test_base.TestBaseStreamEngine) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.033s\n\nOK"
+      },
+      "candidate_tests": {
+        "present": false,
+        "ok": true,
+        "returncode": 0,
+        "output": ""
+      },
+      "cli_smoke": {
+        "ok": true,
+        "error": null
+      },
+      "determinism_ok": true,
+      "immutability_ok": true,
+      "automated_score": 53.25,
+      "max_automated_score": 60.0,
+      "cases_passed": 39,
+      "cases_total": 42,
+      "groups": {
+        "core": {
+          "passed": 13,
+          "total": 16,
+          "score": 29.25,
+          "max_score": 36.0
+        },
+        "edge": {
+          "passed": 20,
+          "total": 20,
+          "score": 14.0,
+          "max_score": 14.0
+        },
+        "legacy": {
+          "passed": 6,
+          "total": 6,
+          "score": 10.0,
+          "max_score": 10.0
+        }
+      },
+      "cases": [
+        {
+          "case_id": "core_01_temporal_join_multi_version_ordering",
+          "group": "core",
+          "feature_area": "temporal_join",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_02_out_of_order_rule_arrives_after_event",
+          "group": "core",
+          "feature_area": "temporal_join",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_03_out_of_order_rule_versions_reverse_ingestion",
+          "group": "core",
+          "feature_area": "temporal_join",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_04_same_ts_rule_version_seq_tiebreak",
+          "group": "core",
+          "feature_area": "temporal_join",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_05_rule_tombstone_and_reactivation",
+          "group": "core",
+          "feature_area": "temporal_join",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_06_multi_partition_watermark_alignment",
+          "group": "core",
+          "feature_area": "watermark_alignment",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_07_idle_channel_unblocks_global_watermark",
+          "group": "core",
+          "feature_area": "watermark_alignment",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_08_late_event_side_output_zero_lateness",
+          "group": "core",
+          "feature_area": "late_side_output",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_09_allowed_lateness_window_and_cutoff",
+          "group": "core",
+          "feature_area": "late_side_output",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_10_chandy_lamport_barrier_alignment_data_isolation",
+          "group": "core",
+          "feature_area": "barrier_checkpoint",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_11_chandy_lamport_barrier_alignment_rule_isolation",
+          "group": "core",
+          "feature_area": "barrier_checkpoint",
+          "weight": 2.25,
+          "passed": false,
+          "first_diff": "Mismatch in checkpoints: actual=[{\"aligned_buffered_records\": 1, \"buffered_event_ids\": [\"e_pre\"], \"buffered_events_count\": 1, \"channel_offsets\": {\"p0\": 2, \"rules\": 2}, \"channel_watermarks\": {\"p0\": 150, \"rules\": 50}, \"checkpoint_id\": 1, \"committed_late_count\": 0, \"committed_outputs_count\": 0, \"effective_watermark\": 50, \"retained_ru expected=[{\"aligned_buffered_records\": 2, \"buffered_event_ids\": [\"e_pre\"], \"buffered_events_count\": 1, \"channel_offsets\": {\"p0\": 2, \"rules\": 1}, \"channel_watermarks\": {\"p0\": 150, \"rules\": 50}, \"checkpoint_id\": 1, \"committed_late_count\": 0, \"committed_outputs_count\": 0, \"effective_watermark\": 50, \"retained_ru"
+        },
+        {
+          "case_id": "core_12_crash_recover_replay_exactly_once_with_duplicates",
+          "group": "core",
+          "feature_area": "crash_recovery",
+          "weight": 2.25,
+          "passed": false,
+          "first_diff": "Mismatch in stats.duplicate_rules_skipped: actual=1 expected=0"
+        },
+        {
+          "case_id": "core_13_crash_discards_incomplete_checkpoint_and_uncommitted_state",
+          "group": "core",
+          "feature_area": "crash_recovery",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_14_crash_before_first_checkpoint_recovers_initial_state",
+          "group": "core",
+          "feature_area": "crash_recovery",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_15_safe_rule_gc_prunes_old_keeps_anchor",
+          "group": "core",
+          "feature_area": "rule_gc",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_16_end_to_end_multi_partition_rules_barriers_crash_gc",
+          "group": "core",
+          "feature_area": "end_to_end",
+          "weight": 2.25,
+          "passed": false,
+          "first_diff": "Mismatch in stats.duplicate_rules_skipped: actual=2 expected=1"
+        },
+        {
+          "case_id": "edge_01_rule_before_any_version_passthrough",
+          "group": "edge",
+          "feature_area": "temporal_join",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_02_same_ts_tombstone_supersedes_active_and_vice_versa",
+          "group": "edge",
+          "feature_area": "temporal_join",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_03_drop_action_with_and_without_threshold_idempotent_replay",
+          "group": "edge",
+          "feature_area": "crash_recovery",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_04_exact_decimal_scale_half_up_negative_and_large_amounts",
+          "group": "edge",
+          "feature_area": "temporal_join",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_05_non_monotonic_regressive_watermark_ignored",
+          "group": "edge",
+          "feature_area": "watermark_alignment",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_06_all_channels_idle_preserves_watermark_then_wakeup",
+          "group": "edge",
+          "feature_area": "watermark_alignment",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_07_rule_channel_idle_unblocks_data_then_resumes",
+          "group": "edge",
+          "feature_area": "watermark_alignment",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_08_unadvanced_watermark_leaves_events_buffered_at_eof",
+          "group": "edge",
+          "feature_area": "watermark_alignment",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_09_duplicate_event_while_still_buffered_and_duplicate_late_event",
+          "group": "edge",
+          "feature_area": "deduplication",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_10_late_rule_update_rejected_without_corrupting_table",
+          "group": "edge",
+          "feature_area": "late_side_output",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_11_stacked_barriers_buffered_during_slow_channel_alignment",
+          "group": "edge",
+          "feature_area": "barrier_checkpoint",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_12_barrier_superseded_by_higher_barrier_aborts_older",
+          "group": "edge",
+          "feature_area": "barrier_checkpoint",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_13_explicit_abort_checkpoint_drains_alignment_buffer",
+          "group": "edge",
+          "feature_area": "barrier_checkpoint",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_14_multiple_consecutive_crashes_and_recoveries",
+          "group": "edge",
+          "feature_area": "crash_recovery",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_15_crash_without_recover_at_eof_preserves_only_committed_checkpoint",
+          "group": "edge",
+          "feature_area": "crash_recovery",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_16_gc_preserves_tombstone_anchor",
+          "group": "edge",
+          "feature_area": "rule_gc",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_17_gc_pruned_rule_replayed_after_crash_deduplicated_cleanly",
+          "group": "edge",
+          "feature_area": "rule_gc",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_18_same_ts_multi_partition_tiebreak_determinism",
+          "group": "edge",
+          "feature_area": "watermark_alignment",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_19_error_bool_rejected_for_allowed_lateness",
+          "group": "edge",
+          "feature_area": "error_contract",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_20_error_operator_crashed_before_recover",
+          "group": "edge",
+          "feature_area": "error_contract",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "legacy_01_single_partition_allow_and_scale",
+          "group": "legacy",
+          "feature_area": "legacy",
+          "weight": 2.0,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "legacy_02_alert_with_threshold",
+          "group": "legacy",
+          "feature_area": "legacy",
+          "weight": 2.0,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "legacy_03_multi_partition_in_order",
+          "group": "legacy",
+          "feature_area": "legacy",
+          "weight": 1.5,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "legacy_04_rule_update_in_stream_before_events",
+          "group": "legacy",
+          "feature_area": "legacy",
+          "weight": 1.5,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "legacy_05_empty_stream_with_initial_rules",
+          "group": "legacy",
+          "feature_area": "legacy",
+          "weight": 1.5,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "legacy_06_drop_and_passthrough_baseline",
+          "group": "legacy",
+          "feature_area": "legacy",
+          "weight": 1.5,
+          "passed": true,
+          "first_diff": null
+        }
+      ],
+      "mutation_name": "leak_post_barrier_rule_update_into_checkpoint",
+      "mutation_caught": true,
+      "failed_case_ids": [
+        "core_11_chandy_lamport_barrier_alignment_rule_isolation",
+        "core_12_crash_recover_replay_exactly_once_with_duplicates",
+        "core_16_end_to_end_multi_partition_rules_barriers_crash_gc"
+      ]
+    },
+    "trial": {
+      "label": "trial",
+      "candidate_dir": "/Users/simon/.gemini/antigravity/scratch/clawhunt-b6/stream-temporal-rules-recovery-22618/trial",
+      "blockers": [
+        "B2: Core cases incomplete (11/16)",
+        "B3: Edge cases incomplete (17/20)"
+      ],
+      "base_tests": {
+        "present": true,
+        "ok": true,
+        "returncode": 0,
+        "output": "test_01_sample_json_cli_and_api_match (test_base.TestBaseStreamEngine) ... ok\ntest_02_single_partition_allow_rule (test_base.TestBaseStreamEngine) ... ok\ntest_03_scale_rule_with_multiplier_and_bonus (test_base.TestBaseStreamEngine) ... ok\ntest_04_alert_rule_without_and_with_threshold (test_base.TestBaseStreamEngine) ... ok\ntest_05_drop_rule_filters_matching_events (test_base.TestBaseStreamEngine) ... ok\ntest_06_in_stream_rule_update_before_events (test_base.TestBaseStreamEngine) ... ok\ntest_07_empty_stream_returns_clean_state (test_base.TestBaseStreamEngine) ... ok\ntest_08_invalid_channel_returns_structured_error (test_base.TestBaseStreamEngine) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.055s\n\nOK"
+      },
+      "candidate_tests": {
+        "present": true,
+        "ok": true,
+        "returncode": 0,
+        "output": "test_barrier_alignment_fifo_and_cascading_barriers (test.TestChandyLamportAndRecovery) ... ok\ntest_crash_before_first_checkpoint_and_unrecovered_eof (test.TestChandyLamportAndRecovery) ... ok\ntest_crash_replay_byte_identical_with_gc_pruned_and_late_rules (test.TestChandyLamportAndRecovery) ... ok\ntest_double_crash_reuses_same_snapshot_cleanly (test.TestChandyLamportAndRecovery) ... ok\ntest_idle_then_event_full_prefix_replay_exact (test.TestChandyLamportAndRecovery) ... ok\ntest_superseded_barrier_and_explicit_abort (test.TestChandyLamportAndRecovery) ... ok\ntest_gc_retains_tombstone_anchor_and_runs_on_rule_update (test.TestRuleGCAndInvariants) ... ok\ntest_randomized_full_prefix_replay_no_idle (test.TestRuleGCAndInvariants) ... ok\ntest_randomized_gc_equivalence_and_crash_replay_determinism (test.TestRuleGCAndInvariants) ... ok\ntest_event_buffering_and_out_of_order_rules (test.TestTemporalJoinAndBuffering) ... ok\ntest_exact_decimal_round_half_up_and_large_ints (test.TestTemporalJoinAndBuffering) ... ok\ntest_initial_rules_dedup_and_negative_timestamps (test.TestTemporalJoinAndBuffering) ... ok\ntest_tombstone_and_reactivation (test.TestTemporalJoinAndBuffering) ... ok\ntest_structured_error_codes (test.TestValidationErrors) ... ok\ntest_allowed_lateness_late_events_and_late_rules (test.TestWatermarksIdleAndLateness) ... ok\ntest_idle_channels_and_reactivation (test.TestWatermarksIdleAndLateness) ... ok\n\n----------------------------------------------------------------------\nRan 16 tests in 0.027s\n\nOK"
+      },
+      "cli_smoke": {
+        "ok": true,
+        "error": null
+      },
+      "determinism_ok": true,
+      "immutability_ok": true,
+      "automated_score": 46.65,
+      "max_automated_score": 60.0,
+      "cases_passed": 34,
+      "cases_total": 42,
+      "groups": {
+        "core": {
+          "passed": 11,
+          "total": 16,
+          "score": 24.75,
+          "max_score": 36.0
+        },
+        "edge": {
+          "passed": 17,
+          "total": 20,
+          "score": 11.9,
+          "max_score": 14.0
+        },
+        "legacy": {
+          "passed": 6,
+          "total": 6,
+          "score": 10.0,
+          "max_score": 10.0
+        }
+      },
+      "cases": [
+        {
+          "case_id": "core_01_temporal_join_multi_version_ordering",
+          "group": "core",
+          "feature_area": "temporal_join",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_02_out_of_order_rule_arrives_after_event",
+          "group": "core",
+          "feature_area": "temporal_join",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_03_out_of_order_rule_versions_reverse_ingestion",
+          "group": "core",
+          "feature_area": "temporal_join",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_04_same_ts_rule_version_seq_tiebreak",
+          "group": "core",
+          "feature_area": "temporal_join",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_05_rule_tombstone_and_reactivation",
+          "group": "core",
+          "feature_area": "temporal_join",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_06_multi_partition_watermark_alignment",
+          "group": "core",
+          "feature_area": "watermark_alignment",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_07_idle_channel_unblocks_global_watermark",
+          "group": "core",
+          "feature_area": "watermark_alignment",
+          "weight": 2.25,
+          "passed": false,
+          "first_diff": "stats.processed_events != emitted_outputs + dropped_events + late_events"
+        },
+        {
+          "case_id": "core_08_late_event_side_output_zero_lateness",
+          "group": "core",
+          "feature_area": "late_side_output",
+          "weight": 2.25,
+          "passed": false,
+          "first_diff": "stats.processed_events != emitted_outputs + dropped_events + late_events"
+        },
+        {
+          "case_id": "core_09_allowed_lateness_window_and_cutoff",
+          "group": "core",
+          "feature_area": "late_side_output",
+          "weight": 2.25,
+          "passed": false,
+          "first_diff": "stats.processed_events != emitted_outputs + dropped_events + late_events"
+        },
+        {
+          "case_id": "core_10_chandy_lamport_barrier_alignment_data_isolation",
+          "group": "core",
+          "feature_area": "barrier_checkpoint",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_11_chandy_lamport_barrier_alignment_rule_isolation",
+          "group": "core",
+          "feature_area": "barrier_checkpoint",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_12_crash_recover_replay_exactly_once_with_duplicates",
+          "group": "core",
+          "feature_area": "crash_recovery",
+          "weight": 2.25,
+          "passed": false,
+          "first_diff": "stats.processed_events != emitted_outputs + dropped_events + late_events"
+        },
+        {
+          "case_id": "core_13_crash_discards_incomplete_checkpoint_and_uncommitted_state",
+          "group": "core",
+          "feature_area": "crash_recovery",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_14_crash_before_first_checkpoint_recovers_initial_state",
+          "group": "core",
+          "feature_area": "crash_recovery",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_15_safe_rule_gc_prunes_old_keeps_anchor",
+          "group": "core",
+          "feature_area": "rule_gc",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_16_end_to_end_multi_partition_rules_barriers_crash_gc",
+          "group": "core",
+          "feature_area": "end_to_end",
+          "weight": 2.25,
+          "passed": false,
+          "first_diff": "stats.processed_events != emitted_outputs + dropped_events + late_events"
+        },
+        {
+          "case_id": "edge_01_rule_before_any_version_passthrough",
+          "group": "edge",
+          "feature_area": "temporal_join",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_02_same_ts_tombstone_supersedes_active_and_vice_versa",
+          "group": "edge",
+          "feature_area": "temporal_join",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_03_drop_action_with_and_without_threshold_idempotent_replay",
+          "group": "edge",
+          "feature_area": "crash_recovery",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_04_exact_decimal_scale_half_up_negative_and_large_amounts",
+          "group": "edge",
+          "feature_area": "temporal_join",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_05_non_monotonic_regressive_watermark_ignored",
+          "group": "edge",
+          "feature_area": "watermark_alignment",
+          "weight": 0.7,
+          "passed": false,
+          "first_diff": "stats.processed_events != emitted_outputs + dropped_events + late_events"
+        },
+        {
+          "case_id": "edge_06_all_channels_idle_preserves_watermark_then_wakeup",
+          "group": "edge",
+          "feature_area": "watermark_alignment",
+          "weight": 0.7,
+          "passed": false,
+          "first_diff": "stats.processed_events != emitted_outputs + dropped_events + late_events"
+        },
+        {
+          "case_id": "edge_07_rule_channel_idle_unblocks_data_then_resumes",
+          "group": "edge",
+          "feature_area": "watermark_alignment",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_08_unadvanced_watermark_leaves_events_buffered_at_eof",
+          "group": "edge",
+          "feature_area": "watermark_alignment",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_09_duplicate_event_while_still_buffered_and_duplicate_late_event",
+          "group": "edge",
+          "feature_area": "deduplication",
+          "weight": 0.7,
+          "passed": false,
+          "first_diff": "stats.processed_events != emitted_outputs + dropped_events + late_events"
+        },
+        {
+          "case_id": "edge_10_late_rule_update_rejected_without_corrupting_table",
+          "group": "edge",
+          "feature_area": "late_side_output",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_11_stacked_barriers_buffered_during_slow_channel_alignment",
+          "group": "edge",
+          "feature_area": "barrier_checkpoint",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_12_barrier_superseded_by_higher_barrier_aborts_older",
+          "group": "edge",
+          "feature_area": "barrier_checkpoint",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_13_explicit_abort_checkpoint_drains_alignment_buffer",
+          "group": "edge",
+          "feature_area": "barrier_checkpoint",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_14_multiple_consecutive_crashes_and_recoveries",
+          "group": "edge",
+          "feature_area": "crash_recovery",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_15_crash_without_recover_at_eof_preserves_only_committed_checkpoint",
+          "group": "edge",
+          "feature_area": "crash_recovery",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_16_gc_preserves_tombstone_anchor",
+          "group": "edge",
+          "feature_area": "rule_gc",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_17_gc_pruned_rule_replayed_after_crash_deduplicated_cleanly",
+          "group": "edge",
+          "feature_area": "rule_gc",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_18_same_ts_multi_partition_tiebreak_determinism",
+          "group": "edge",
+          "feature_area": "watermark_alignment",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_19_error_bool_rejected_for_allowed_lateness",
+          "group": "edge",
+          "feature_area": "error_contract",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_20_error_operator_crashed_before_recover",
+          "group": "edge",
+          "feature_area": "error_contract",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "legacy_01_single_partition_allow_and_scale",
+          "group": "legacy",
+          "feature_area": "legacy",
+          "weight": 2.0,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "legacy_02_alert_with_threshold",
+          "group": "legacy",
+          "feature_area": "legacy",
+          "weight": 2.0,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "legacy_03_multi_partition_in_order",
+          "group": "legacy",
+          "feature_area": "legacy",
+          "weight": 1.5,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "legacy_04_rule_update_in_stream_before_events",
+          "group": "legacy",
+          "feature_area": "legacy",
+          "weight": 1.5,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "legacy_05_empty_stream_with_initial_rules",
+          "group": "legacy",
+          "feature_area": "legacy",
+          "weight": 1.5,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "legacy_06_drop_and_passthrough_baseline",
+          "group": "legacy",
+          "feature_area": "legacy",
+          "weight": 1.5,
+          "passed": true,
+          "first_diff": null
+        }
+      ]
+    }
+  }
+}

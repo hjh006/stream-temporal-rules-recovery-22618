@@ -1,0 +1,62 @@
+{
+  "config": {
+    "data_partitions": ["p0", "p1"],
+    "rule_channel": "rules",
+    "allowed_lateness": 0,
+    "enable_rule_gc": true
+  },
+  "initial_rules": [
+    {
+      "rule_key": "acct_a",
+      "effective_event_ts": 0,
+      "version_seq": 1,
+      "action": "scale",
+      "multiplier": "1.5",
+      "bonus": 10,
+      "threshold": 150,
+      "tag": "tier_gold",
+      "tombstone": false
+    },
+    {
+      "rule_key": "acct_b",
+      "effective_event_ts": 0,
+      "version_seq": 1,
+      "action": "alert",
+      "threshold": 500,
+      "tag": "high_value",
+      "tombstone": false
+    }
+  ],
+  "stream": [
+    {
+      "type": "event",
+      "channel": "p0",
+      "offset": 1,
+      "event_id": "evt-001",
+      "key": "acct_a",
+      "event_ts": 100,
+      "payload": {"amount": 100}
+    },
+    {
+      "type": "event",
+      "channel": "p1",
+      "offset": 1,
+      "event_id": "evt-002",
+      "key": "acct_b",
+      "event_ts": 120,
+      "payload": {"amount": 600}
+    },
+    {
+      "type": "event",
+      "channel": "p0",
+      "offset": 2,
+      "event_id": "evt-003",
+      "key": "acct_c",
+      "event_ts": 140,
+      "payload": {"amount": 50}
+    },
+    {"type": "watermark", "channel": "p0", "ts": 150},
+    {"type": "watermark", "channel": "p1", "ts": 150},
+    {"type": "watermark", "channel": "rules", "ts": 150}
+  ]
+}

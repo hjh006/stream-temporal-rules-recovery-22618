@@ -1,0 +1,53 @@
+Static integrity & answer.patch: OK (Python 3.9.6, darwin)
+
+=== STARTER (/Users/simon/.gemini/antigravity/scratch/clawhunt-b6/stream-temporal-rules-recovery-22618/starter) ===
+  base_tests=PASS | cand_tests=N/A | cli_smoke=PASS | determinism=PASS | immutability=PASS
+  groups: core: 0/16 (0.00/36.00) | edge: 2/20 (1.40/14.00) | legacy: 6/6 (10.00/10.00)
+  hidden_cases: 8/42 | automated_score: 11.40/60.00
+  failed_cases (34):
+    - [core] core_01_temporal_join_multi_version_ordering: Mismatch in 'outputs': actual=[{"action": "scale", "channel": "p0", "event_id": "e_era1", "event_ts": 40, "flagged": true, "input_amount": 10, "key": "tier_a", "output_amount": 57, "rule_effective_ts": 200, "rule_tag": "v3", "rule_version_seq": 3, "tombstoned": false, "was_allowed_late": f expected=[{"action": "scale", "channel": "p0", "event_id": "e_era1", "event_ts": 40, "flagged": false, "input_amount": 10, "key": "tier_a", "output_amount": 20, "rule_effective_ts": 0, "rule_tag": "v1", "rule_version_seq": 1, "tombstoned": false, "was_allowed_late": fa
+    - [core] core_02_out_of_order_rule_arrives_after_event: Mismatch in 'outputs': actual=[{"action": "scale", "channel": "p0", "event_id": "e_early", "event_ts": 40, "flagged": false, "input_amount": 100, "key": "fx", "output_amount": 100, "rule_effective_ts": 0, "rule_tag": "v0", "rule_version_seq": 1, "tombstoned": false, "was_allowed_late": fal expected=[{"action": "scale", "channel": "p0", "event_id": "e_early", "event_ts": 40, "flagged": false, "input_amount": 100, "key": "fx", "output_amount": 100, "rule_effective_ts": 0, "rule_tag": "v0", "rule_version_seq": 1, "tombstoned": false, "was_allowed_late": fal
+    - [core] core_03_out_of_order_rule_versions_reverse_ingestion: Mismatch in 'outputs': actual=[{"action": "scale", "channel": "p0", "event_id": "e3", "event_ts": 350, "flagged": false, "input_amount": 10, "key": "sku", "output_amount": 30, "rule_effective_ts": 200, "rule_tag": "v200", "rule_version_seq": 2, "tombstoned": false, "was_allowed_late": fals expected=[{"action": "scale", "channel": "p0", "event_id": "e1", "event_ts": 150, "flagged": false, "input_amount": 10, "key": "sku", "output_amount": 20, "rule_effective_ts": 100, "rule_tag": "v100", "rule_version_seq": 1, "tombstoned": false, "was_allowed_late": fals
+    - [core] core_04_same_ts_rule_version_seq_tiebreak: Mismatch in 'outputs': actual=[{"action": "scale", "channel": "p0", "event_id": "e_before", "event_ts": 99, "flagged": false, "input_amount": 10, "key": "k1", "output_amount": 40, "rule_effective_ts": 100, "rule_tag": "seq3", "rule_version_seq": 3, "tombstoned": false, "was_allowed_late":  expected=[{"action": "passthrough", "channel": "p0", "event_id": "e_before", "event_ts": 99, "flagged": false, "input_amount": 10, "key": "k1", "output_amount": 10, "rule_effective_ts": null, "rule_tag": null, "rule_version_seq": null, "tombstoned": false, "was_allowed
+    - [core] core_05_rule_tombstone_and_reactivation: Mismatch in 'outputs': actual=[{"action": "alert", "channel": "p0", "event_id": "e0", "event_ts": 5, "flagged": true, "input_amount": 60, "key": "acct", "output_amount": 60, "rule_effective_ts": 200, "rule_tag": "reactivated", "rule_version_seq": 3, "tombstoned": false, "was_allowed_late": expected=[{"action": "passthrough", "channel": "p0", "event_id": "e0", "event_ts": 5, "flagged": false, "input_amount": 60, "key": "acct", "output_amount": 60, "rule_effective_ts": null, "rule_tag": null, "rule_version_seq": null, "tombstoned": false, "was_allowed_late
+    - [core] core_06_multi_partition_watermark_alignment: Mismatch in 'outputs': actual=[{"action": "scale", "channel": "p0", "event_id": "e_p0_100", "event_ts": 100, "flagged": false, "input_amount": 5, "key": "k", "output_amount": 10, "rule_effective_ts": 0, "rule_tag": "v1", "rule_version_seq": 1, "tombstoned": false, "was_allowed_late": false expected=[{"action": "scale", "channel": "p1", "event_id": "e_p1_040", "event_ts": 40, "flagged": false, "input_amount": 5, "key": "k", "output_amount": 10, "rule_effective_ts": 0, "rule_tag": "v1", "rule_version_seq": 1, "tombstoned": false, "was_allowed_late": false}
+    - [core] core_07_idle_channel_unblocks_global_watermark: Mismatch in 'outputs': actual=[{"action": "allow", "channel": "p0", "event_id": "e1", "event_ts": 100, "flagged": false, "input_amount": 10, "key": "k", "output_amount": 10, "rule_effective_ts": 0, "rule_tag": "base", "rule_version_seq": 1, "tombstoned": false, "was_allowed_late": false},  expected=[{"action": "allow", "channel": "p0", "event_id": "e1", "event_ts": 100, "flagged": false, "input_amount": 10, "key": "k", "output_amount": 10, "rule_effective_ts": 0, "rule_tag": "base", "rule_version_seq": 1, "tombstoned": false, "was_allowed_late": false}]
+    - [core] core_08_late_event_side_output_zero_lateness: Mismatch in 'outputs': actual=[{"action": "scale", "channel": "p0", "event_id": "e_on1", "event_ts": 50, "flagged": false, "input_amount": 10, "key": "k", "output_amount": 20, "rule_effective_ts": 0, "rule_tag": "v1", "rule_version_seq": 1, "tombstoned": false, "was_allowed_late": false},  expected=[{"action": "scale", "channel": "p0", "event_id": "e_on1", "event_ts": 50, "flagged": false, "input_amount": 10, "key": "k", "output_amount": 20, "rule_effective_ts": 0, "rule_tag": "v1", "rule_version_seq": 1, "tombstoned": false, "was_allowed_late": false}, 
+    - [core] core_09_allowed_lateness_window_and_cutoff: Mismatch in 'outputs': actual=[{"action": "scale", "channel": "p0", "event_id": "e_too_late", "event_ts": 74, "flagged": false, "input_amount": 5, "key": "k", "output_amount": 50, "rule_effective_ts": 85, "rule_tag": "v2", "rule_version_seq": 2, "tombstoned": false, "was_allowed_late": fal expected=[{"action": "scale", "channel": "p0", "event_id": "e_exact_cutoff", "event_ts": 75, "flagged": false, "input_amount": 5, "key": "k", "output_amount": 10, "rule_effective_ts": 0, "rule_tag": "v1", "rule_version_seq": 1, "tombstoned": false, "was_allowed_late": 
+    - [core] core_10_chandy_lamport_barrier_alignment_data_isolation: Mismatch in checkpoints: actual=[] expected=[{"aligned_buffered_records": 2, "buffered_event_ids": [], "buffered_events_count": 0, "channel_offsets": {"p0": 2, "p1": 1, "rules": 1}, "channel_watermarks": {"p0": 50, "p1": 50, "rules": 50}, "checkpoint_id": 1, "committed_late_count": 0, "committed_outputs_count": 1, "effective_watermark": 50, "
+    ... and 24 more
+  blockers (2): B2: Core cases incomplete (0/16); B3: Edge cases incomplete (2/20)
+
+=== SOLUTION (/Users/simon/.gemini/antigravity/scratch/clawhunt-b6/stream-temporal-rules-recovery-22618/solution) ===
+  base_tests=PASS | cand_tests=PASS | cli_smoke=PASS | determinism=PASS | immutability=PASS
+  groups: core: 16/16 (36.00/36.00) | edge: 20/20 (14.00/14.00) | legacy: 6/6 (10.00/10.00)
+  hidden_cases: 42/42 | automated_score: 60.00/60.00
+  blockers: 0
+
+=== MUTANT (/var/folders/lg/kkgs281s5clcv5svq0s11qz00000gn/T/b6_mutant_mp_8tr16/mutant) ===
+  base_tests=PASS | cand_tests=N/A | cli_smoke=PASS | determinism=PASS | immutability=PASS
+  groups: core: 13/16 (29.25/36.00) | edge: 20/20 (14.00/14.00) | legacy: 6/6 (10.00/10.00)
+  hidden_cases: 39/42 | automated_score: 53.25/60.00
+  mutant (leak_post_barrier_rule_update_into_checkpoint): CAUGHT | failed=['core_11_chandy_lamport_barrier_alignment_rule_isolation', 'core_12_crash_recover_replay_exactly_once_with_duplicates', 'core_16_end_to_end_multi_partition_rules_barriers_crash_gc']
+  failed_cases (3):
+    - [core] core_11_chandy_lamport_barrier_alignment_rule_isolation: Mismatch in checkpoints: actual=[{"aligned_buffered_records": 1, "buffered_event_ids": ["e_pre"], "buffered_events_count": 1, "channel_offsets": {"p0": 2, "rules": 2}, "channel_watermarks": {"p0": 150, "rules": 50}, "checkpoint_id": 1, "committed_late_count": 0, "committed_outputs_count": 0, "effective_watermark": 50, "retained_ru expected=[{"aligned_buffered_records": 2, "buffered_event_ids": ["e_pre"], "buffered_events_count": 1, "channel_offsets": {"p0": 2, "rules": 1}, "channel_watermarks": {"p0": 150, "rules": 50}, "checkpoint_id": 1, "committed_late_count": 0, "committed_outputs_count": 0, "effective_watermark": 50, "retained_ru
+    - [core] core_12_crash_recover_replay_exactly_once_with_duplicates: Mismatch in stats.duplicate_rules_skipped: actual=1 expected=0
+    - [core] core_16_end_to_end_multi_partition_rules_barriers_crash_gc: Mismatch in stats.duplicate_rules_skipped: actual=2 expected=1
+  blockers (1): B2: Core cases incomplete (13/16)
+
+=== TRIAL (/Users/simon/.gemini/antigravity/scratch/clawhunt-b6/stream-temporal-rules-recovery-22618/trial) ===
+  base_tests=PASS | cand_tests=PASS | cli_smoke=PASS | determinism=PASS | immutability=PASS
+  groups: core: 11/16 (24.75/36.00) | edge: 17/20 (11.90/14.00) | legacy: 6/6 (10.00/10.00)
+  hidden_cases: 34/42 | automated_score: 46.65/60.00
+  failed_cases (8):
+    - [core] core_07_idle_channel_unblocks_global_watermark: stats.processed_events != emitted_outputs + dropped_events + late_events
+    - [core] core_08_late_event_side_output_zero_lateness: stats.processed_events != emitted_outputs + dropped_events + late_events
+    - [core] core_09_allowed_lateness_window_and_cutoff: stats.processed_events != emitted_outputs + dropped_events + late_events
+    - [core] core_12_crash_recover_replay_exactly_once_with_duplicates: stats.processed_events != emitted_outputs + dropped_events + late_events
+    - [core] core_16_end_to_end_multi_partition_rules_barriers_crash_gc: stats.processed_events != emitted_outputs + dropped_events + late_events
+    - [edge] edge_05_non_monotonic_regressive_watermark_ignored: stats.processed_events != emitted_outputs + dropped_events + late_events
+    - [edge] edge_06_all_channels_idle_preserves_watermark_then_wakeup: stats.processed_events != emitted_outputs + dropped_events + late_events
+    - [edge] edge_09_duplicate_event_while_still_buffered_and_duplicate_late_event: stats.processed_events != emitted_outputs + dropped_events + late_events
+  blockers (2): B2: Core cases incomplete (11/16); B3: Edge cases incomplete (17/20)
+
+OVERALL VERIFICATION: PASS
